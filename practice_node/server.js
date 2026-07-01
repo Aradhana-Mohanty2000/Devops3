@@ -1,18 +1,13 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-
 const app = express();
-
-let userGoal = 'Learn Docker!';
-
+let userGoal = 'Learn Kubernetes!';
 app.use(
   bodyParser.urlencoded({
     extended: false,
   })
 );
-
 app.use(express.static('public'));
-
 app.get('/', (req, res) => {
   res.send(`
     <html>
@@ -21,7 +16,7 @@ app.get('/', (req, res) => {
       </head>
       <body>
         <section>
-          <h2>My Course Goals for summer break</h2>
+          <h2>Aradhana's DevOps Goals - CI/CD Test</h2>
           <h3>${userGoal}</h3>
         </section>
         <form action="/store-goal" method="POST">
@@ -35,12 +30,10 @@ app.get('/', (req, res) => {
     </html>
   `);
 });
-
 app.post('/store-goal', (req, res) => {
   const enteredGoal = req.body.goal;
   console.log(enteredGoal);
   userGoal = enteredGoal;
   res.redirect('/');
 });
-
 app.listen(80);
